@@ -1,0 +1,72 @@
+# Proyecto .NET 8 Dockerizado con Microservicios
+
+## Descripción
+
+Este proyecto consiste en la implementación de una arquitectura básica de microservicios utilizando .NET 8, donde cada servicio funciona de manera independiente, está contenerizado con Docker y es orquestado mediante Docker Compose.
+
+Se desarrollaron tres microservicios:
+
+* ProductService
+* CustomerService
+* OrderService
+
+Cada uno expone endpoints GET simples con datos en memoria.
+
+Además, se implementó un API Gateway utilizando YARP, encargado de recibir todas las solicitudes externas y redirigirlas al microservicio correspondiente.
+
+---
+
+## Funcionamiento
+
+El sistema funciona de la siguiente manera:
+
+* El usuario realiza solicitudes al Gateway (puerto 5000)
+* El Gateway redirige la petición al microservicio correspondiente
+* Cada microservicio responde con datos en memoria
+* Todos los servicios se ejecutan en contenedores Docker
+
+---
+
+## Tecnologías utilizadas
+
+* .NET 8 (ASP.NET Core Web API)
+* Docker
+* Docker Compose
+* YARP (Reverse Proxy)
+
+---
+
+## Endpoints principales
+
+A través del Gateway:
+
+* /api/products
+* /api/customers
+* /api/orders
+
+---
+
+## Ejecución
+
+Para levantar el proyecto:
+
+```bash
+docker compose up --build
+```
+
+---
+
+## Objetivo
+
+Demostrar la capacidad de:
+
+* Crear microservicios independientes
+* Contenerizar aplicaciones
+* Configurar un API Gateway
+* Orquestar múltiples servicios con Docker Compose
+
+---
+
+## Nota
+
+Los datos se manejan en memoria, por lo que no se utiliza base de datos en esta implementación.
